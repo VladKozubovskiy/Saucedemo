@@ -1,27 +1,31 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoginTest extends BaseTest {
-
-    @Test
-    public void loginUserEntrance() {
+    @ParameterizedTest(name = "Проверка входа: логин{0}")
+    @CsvSource({"locked_out_user, secret_sauce,'Epic sadface: Sorry, this user has been locked out.'",
+    "Standard_user, secret_sauce,'Epic sadface: Username and password do not match any user in this service' "
+    })
+    public void loginUserEntrance(String username,String password,String expectedError) {
         loginPage.open();
-        loginPage.login("locked_out_user", "secret_sauce");
+        loginPage.login(username,password);
         assertTrue(loginPage.errorMsgVisible());
-        assertEquals(loginPage.getErrorMsgText(), "Epic sadface: Sorry, this user has been locked out.");
+        assertEquals(loginPage.getErrorMsgText(),expectedError );
     }
 
-    @Test
-    public void loginError() {
+
+   /* public void loginError() {
         loginPage.open();
-        loginPage.login("Standard_user", "secret_sauce");//Логин с большой буквы(нужно маленькая)
+        loginPage.login();//Логин с большой буквы(нужно маленькая)
         assertTrue(loginPage.errorMsgVisible());
-        assertEquals(loginPage.getErrorMsgText(), "Epic sadface: Username and password do not match any user in this service");
-    }
+        assertEquals(loginPage.getErrorMsgText(), ");
+    }*/
 
     @Test
     public void passwordTest() {
