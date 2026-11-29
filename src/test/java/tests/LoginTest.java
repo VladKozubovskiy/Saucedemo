@@ -1,12 +1,12 @@
 package tests;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 
 public class LoginTest extends BaseTest {
     @ParameterizedTest(name = "Проверка входа: логин {0}")
@@ -22,6 +22,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    //@Disabled
     public void correctLogin() {
         loginPage.open();
         loginPage.login("standard_user", "secret_sauce");

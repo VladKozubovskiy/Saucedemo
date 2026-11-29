@@ -7,14 +7,12 @@ public class LoginPage extends BasePage {
     private final By loginInput = By.cssSelector("#user-name");
     private final By passwordInput = By.id("password");
     private final By submitBtn = By.name("login-button");
-    private final By error = By.cssSelector(".error-message-container");
+    private final By error = By.cssSelector(DATA_TEST_PATTERN.formatted("error-button"));
     private final By errorText = By.tagName("h3");
-
 
     public LoginPage(WebDriver driver) {
         super(driver);
     }
-
 
     public void open() {
         driver.get(BASE_URL);

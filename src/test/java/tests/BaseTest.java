@@ -3,6 +3,7 @@ package tests;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import pages.LoginPage;
@@ -15,8 +16,10 @@ public class BaseTest {
 
     @BeforeEach
     public void setUp() {
+
         EdgeOptions options = new EdgeOptions();
         options.addArguments("Start-maximized");
+        options.addArguments("headless");
         driver = new EdgeDriver(options);
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
@@ -24,6 +27,7 @@ public class BaseTest {
 
     @AfterEach
     public void setQuit() {
+
         driver.quit();
     }
 }
