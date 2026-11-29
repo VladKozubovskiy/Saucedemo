@@ -22,7 +22,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    //@Disabled
+    @Disabled
     public void correctLogin() {
         loginPage.open();
         loginPage.login("standard_user", "secret_sauce");
@@ -30,5 +30,16 @@ public class LoginTest extends BaseTest {
         assertEquals(productsPage.getTitleText(), "Products");
         assertEquals(productsPage.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
+    }
+
+    @Test
+    public void addToCart() {
+        loginPage.open();
+        loginPage.login("standard_user", "secret_sauce");
+        assertTrue(productsPage.pageTitleVisible());
+        assertEquals(productsPage.getTitleText(), "Products");
+        loginPage.addToCart();
+        loginPage.basketTo();
+        assertEquals(loginPage.products(), "1");
     }
 }
