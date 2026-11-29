@@ -3,12 +3,11 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class ProductsPage {
+public class ProductsPage extends BasePage {
     private final By title = By.cssSelector("[data-test='title']");
-    WebDriver driver;
 
     public ProductsPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
     public boolean pageTitleVisible() {
