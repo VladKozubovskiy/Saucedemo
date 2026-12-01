@@ -39,7 +39,7 @@ public class LoginTest extends BaseTest {
         assertTrue(productsPage.pageTitleVisible());
         assertEquals(productsPage.getTitleText(), "Products");
         loginPage.addToCart();
-        loginPage.basketTo();
+        loginPage.onCartClick();
         assertEquals(loginPage.products(), "1");
     }
 }

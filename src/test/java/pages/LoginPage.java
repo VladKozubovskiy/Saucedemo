@@ -39,7 +39,7 @@ public class LoginPage extends BasePage {
         driver.findElement(addCart).click();
     }
 
-    public void basketTo() {
+    public void onCartClick() {
         driver.findElement(basket).click();
     }
 
