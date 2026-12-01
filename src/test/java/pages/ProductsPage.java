@@ -5,6 +5,9 @@ import org.openqa.selenium.WebDriver;
 
 public class ProductsPage extends BasePage {
     private final By title = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
+    private final By cartCountLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
+    private static final String ADD_TO_CART =
+            "//*[text()='%s']//ancestor::div[@class='inventory_item']//child::button[text()='Add to cart']";
 
     public ProductsPage(WebDriver driver) {
         super(driver);
@@ -20,5 +23,22 @@ public class ProductsPage extends BasePage {
 
     public String getCurrentUrl() {
         return driver.getCurrentUrl();
+    }
+
+    public String checkCounterColor() {
+        return driver.findElement(cartCountLocator).getCssValue("background-color");
+    }
+
+    public int getCartCounterValue() {
+        return Integer.parseInt(driver.findElement(cartCountLocator).getText());
+    }
+
+    public void addProductToCart(String goodsName) {
+        By addToCartButton = By.xpath(ADD_TO_CART.formatted(goodsName));
+        driver.findElement(addToCartButton).click();
+    }
+
+    public boolean cartCounterIsVisible() {
+        return driver.findElement(cartCountLocator).isDisplayed();
     }
 }
