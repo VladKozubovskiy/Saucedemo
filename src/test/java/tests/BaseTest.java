@@ -8,6 +8,8 @@ import org.openqa.selenium.edge.EdgeOptions;
 import pages.LoginPage;
 import pages.ProductsPage;
 
+import java.time.Duration;
+
 public class BaseTest {
     WebDriver driver;
     LoginPage loginPage;
@@ -15,15 +17,20 @@ public class BaseTest {
 
     @BeforeEach
     public void setUp() {
+
         EdgeOptions options = new EdgeOptions();
         options.addArguments("Start-maximized");
+        options.addArguments("headless");
+        options.addArguments("incognito");
         driver = new EdgeDriver(options);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
     }
 
     @AfterEach
     public void setQuit() {
+
         driver.quit();
     }
 }
