@@ -9,13 +9,14 @@ import java.util.List;
 
 public class CartPage extends BasePage {
     private final By checkoutButton = By.cssSelector(DATA_TEST_PATTERN.formatted("checkout"));
+    private final By inventoryItemName = By.cssSelector(".inventory_item_name");
 
     public CartPage(WebDriver driver) {
         super(driver);
     }
 
     public ArrayList<String> getProductsNames() {
-        List<WebElement> allProducts = driver.findElements(By.cssSelector(".inventory_item_name"));
+        List<WebElement> allProducts = driver.findElements(inventoryItemName);
 
         ArrayList<String> names = new ArrayList<>();
         for (WebElement product : allProducts) {
