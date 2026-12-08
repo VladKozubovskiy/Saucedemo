@@ -39,7 +39,7 @@ public class ProductsTest extends BaseTest {
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
-        Thread.sleep(3000);
+        Thread.sleep(3000);//***************************************************************
         assertTrue(productsPage.cartCounterIsVisible());
         assertEquals(3, productsPage.getCartCounterValue(),
                 "Счетчик добавленных товаров в корзину работает некорректно");

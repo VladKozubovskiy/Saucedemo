@@ -8,6 +8,7 @@ import org.openqa.selenium.edge.EdgeOptions;
 import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductsPage;
+import utils.PropertyReader;
 
 import java.time.Duration;
 
