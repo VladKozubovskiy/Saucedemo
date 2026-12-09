@@ -1,40 +1,51 @@
 package tests;
 
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import user.UserFactory;
+import user.User;
 
-import java.util.List;
+import java.util.stream.Stream;
 
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoginTest extends BaseTest {
-  /*  @ParameterizedTest(name = "Проверка входа: логин {0}")
-    @CsvSource({"locked_out_user, secret_sauce,'Epic sadface: Sorry, this user has been locked out.'",
-            "Standard_user, secret_sauce,'Epic sadface: Username and password do not match any user in this service' ",
-            " '' ,standard_user, 'Epic sadface: Username is required'",
-            "problem_user,'' ,  'Epic sadface: Password is required'"})
-    public void loginUserEntrance(String username, String password, String expectedError) {
+    static Stream<Arguments> negativeLoginData() {
+        return Stream.of(
+                Arguments.of(UserFactory.withLockedUserPermission(),
+                        "Epic sadface: Sorry, this user has been locked out."),
+                Arguments.of(UserFactory.withInvalidCasePermission(),
+                        "Epic sadface: Username and password do not match any user in this service"),
+
+                Arguments.of(UserFactory.withEmptyUsernamePermission(), "Epic sadface: Username is required"),
+                Arguments.of(UserFactory.withEmptyPasswordPermission(), "Epic sadface: Password is required")
+        );
+    }
+
+    @ParameterizedTest(name = "Проверка входа: {0}")
+    @MethodSource("negativeLoginData")
+
+    public void loginUserEntrance(User user, String expectedError) {
         loginPage.open();
-        loginPage.login(username, password);
+        loginPage.login(user);
         assertTrue(loginPage.errorMsgVisible());
-        assertEquals(loginPage.getErrorMsgText(), expectedError);
-    }*/
+        assertEquals(expectedError, loginPage.getErrorMsgText());
+    }
 
     @Test
-   // @Disabled
+    //@Disabled
     public void correctLogin() {
-        loginPage.open();//48мин
+        loginPage.open();
         loginPage.login(UserFactory.withAdminPermission());
         assertTrue(productsPage.pageTitleVisible());
-        assertEquals(productsPage.getTitleText(), "Products");
+        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText());
         assertEquals(productsPage.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
     }
-
-
 }

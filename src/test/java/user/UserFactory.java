@@ -16,4 +16,22 @@ public class UserFactory {
                 PropertyReader.getProperty("Saucedemo.password")
         );
     }
+
+    public static User withInvalidCasePermission() {
+        return new User(
+                PropertyReader.getProperty("Saucedemo.invalid"),
+                PropertyReader.getProperty("Saucedemo.password")
+        );
+    }
+
+    public static User withEmptyUsernamePermission() {
+        return new User("",
+                PropertyReader.getProperty("Saucedemo.password")
+        );
+    }
+
+    public static User withEmptyPasswordPermission() {
+        return new User(
+                PropertyReader.getProperty("Saucedemo.problem"), "");
+    }
 }
