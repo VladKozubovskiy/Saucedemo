@@ -6,8 +6,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.withAdminPermission;
 
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
@@ -18,13 +20,13 @@ public class ProductsTest extends BaseTest {
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
     }
 
     @Test
     @DisplayName("Добавление товара в корзину.")
     public void addToCart() {
-        assertEquals(productsPage.getTitleText(), "Products");
+        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText());
         loginPage.addToCart();
         assertEquals(productsPage.checkCounterColor(), "rgba(226, 35, 26, 1)");
         loginPage.onCartClick();
@@ -39,7 +41,6 @@ public class ProductsTest extends BaseTest {
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
-        Thread.sleep(3000);
         assertTrue(productsPage.cartCounterIsVisible());
         assertEquals(3, productsPage.getCartCounterValue(),
                 "Счетчик добавленных товаров в корзину работает некорректно");
