@@ -10,7 +10,6 @@ import java.util.stream.Stream;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-
 import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -30,7 +29,6 @@ public class LoginTest extends BaseTest {
 
     @ParameterizedTest(name = "Проверка входа: {0}")
     @MethodSource("negativeLoginData")
-
     public void loginUserEntrance(User user, String expectedError) {
         loginPage.open();
         loginPage.login(user);
