@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,7 +11,10 @@ import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withAdminPermission;
-
+@Epic("Каталог товаров")
+@Feature("Работа с товаррами")
+@Owner("Kozubovskiy Vladislav @Krak")
+@TmsLink("Saucedemo")
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
             List.of("Sauce Labs Bike Light",
@@ -25,6 +29,7 @@ public class ProductsTest extends BaseTest {
 
     @Test
     @DisplayName("Добавление товара в корзину.")
+    @Severity(SeverityLevel.CRITICAL)
     public void addToCart() {
         assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText());
         loginPage.addToCart();
@@ -37,6 +42,7 @@ public class ProductsTest extends BaseTest {
 
     @Test
     @DisplayName("Добавление 3 товаров в корзину")
+    @Severity(SeverityLevel.NORMAL)
     public void addTwoProductsToCart() throws InterruptedException {
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
