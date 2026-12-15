@@ -15,10 +15,10 @@ import java.time.Duration;
 
 @ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
-    public WebDriver driver;
-    LoginPage loginPage;
-    ProductsPage productsPage;
-    CartPage cartPage;
+    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+    protected LoginPage loginPage;
+    protected ProductsPage productsPage;
+    protected CartPage cartPage;
 
     @BeforeEach
     public void setUp() {
@@ -27,16 +27,27 @@ public class BaseTest {
         options.addArguments("Start-maximized");
         options.addArguments("headless");
         options.addArguments("incognito");
-        driver = new EdgeDriver(options);
+        WebDriver driver = new EdgeDriver(options);
+        DRIVER.set(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         cartPage = new CartPage(driver);
     }
 
+    public WebDriver getDriver() {
+        return DRIVER.get();
+    }
+
     @AfterEach
     public void setQuit() {
-
-        driver.quit();
+        WebDriver driver = DRIVER.get();
+        if (driver != null) {
+            try {
+                driver.quit();
+            } finally {
+                DRIVER.remove();
+            }
+        }
     }
 }

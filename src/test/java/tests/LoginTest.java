@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -37,10 +38,13 @@ public class LoginTest extends BaseTest {
     @ParameterizedTest(name = "Проверка входа: {0}")
     @MethodSource("negativeLoginData")
     public void loginUserEntrance(User user, String expectedError) {
+        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         loginPage.login(user);
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals(expectedError, loginPage.getErrorMsgText());
+
+        softly.assertThat(loginPage.errorMsgVisible()).isTrue();
+        softly.assertThat(expectedError).isEqualTo(loginPage.getErrorMsgText());
+        softly.assertAll();
     }
 
     @Test
@@ -48,11 +52,13 @@ public class LoginTest extends BaseTest {
     @Severity(SeverityLevel.BLOCKER)
     @DisplayName("Успешная авторизация с валидными данными")
     public void correctLogin() {
+        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         loginPage.login(UserFactory.withAdminPermission());
-        assertTrue(productsPage.pageTitleVisible());
-        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText());
-        assertEquals(productsPage.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
-        assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
+        softly.assertThat(productsPage.pageTitleVisible()).isTrue();
+        softly.assertThat(PRODUCTS.getDisplayName()).isEqualTo(productsPage.getTitleText());
+        softly.assertThat(productsPage.getCurrentUrl()).isEqualTo("https://www.saucedemo.com/inventory.html");
+        softly.assertThat(productsPage.getCurrentUrl().contains("inventory.html")).isTrue();
+        softly.assertAll();
     }
 }
