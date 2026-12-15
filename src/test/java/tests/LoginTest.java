@@ -1,5 +1,7 @@
 package tests;
 
+import io.qameta.allure.*;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import user.UserFactory;
@@ -14,6 +16,9 @@ import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Epic("Авторизация и доступ")
+@Feature("Вход в систему")
+@Owner("Kozubovskiy Vladislav @Krak")
 public class LoginTest extends BaseTest {
     static Stream<Arguments> negativeLoginData() {
         return Stream.of(
@@ -27,6 +32,8 @@ public class LoginTest extends BaseTest {
         );
     }
 
+    @Story("Ошибка при входе в систему")
+    @Severity(SeverityLevel.NORMAL)
     @ParameterizedTest(name = "Проверка входа: {0}")
     @MethodSource("negativeLoginData")
     public void loginUserEntrance(User user, String expectedError) {
@@ -37,7 +44,9 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    //@Disabled
+    @Story("Успешный вход пользователя")
+    @Severity(SeverityLevel.BLOCKER)
+    @DisplayName("Успешная авторизация с валидными данными")
     public void correctLogin() {
         loginPage.open();
         loginPage.login(UserFactory.withAdminPermission());
