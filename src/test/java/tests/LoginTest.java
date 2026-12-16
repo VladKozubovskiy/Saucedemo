@@ -14,13 +14,13 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import static enums.TitleNaming.PRODUCTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Epic("Авторизация и доступ")
 @Feature("Вход в систему")
 @Owner("Kozubovskiy Vladislav @Krak")
 public class LoginTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
+
     static Stream<Arguments> negativeLoginData() {
         return Stream.of(
                 Arguments.of(UserFactory.withLockedUserPermission(),
@@ -38,10 +38,8 @@ public class LoginTest extends BaseTest {
     @ParameterizedTest(name = "Проверка входа: {0}")
     @MethodSource("negativeLoginData")
     public void loginUserEntrance(User user, String expectedError) {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         loginPage.login(user);
-
         softly.assertThat(loginPage.errorMsgVisible()).isTrue();
         softly.assertThat(expectedError).isEqualTo(loginPage.getErrorMsgText());
         softly.assertAll();
@@ -52,7 +50,6 @@ public class LoginTest extends BaseTest {
     @Severity(SeverityLevel.BLOCKER)
     @DisplayName("Успешная авторизация с валидными данными")
     public void correctLogin() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         loginPage.login(UserFactory.withAdminPermission());
         softly.assertThat(productsPage.pageTitleVisible()).isTrue();

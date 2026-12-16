@@ -9,8 +9,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static enums.TitleNaming.PRODUCTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withAdminPermission;
 
 @Epic("Каталог товаров")
@@ -18,6 +16,7 @@ import static user.UserFactory.withAdminPermission;
 @Owner("Kozubovskiy Vladislav @Krak")
 @TmsLink("Saucedemo")
 public class ProductsTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
     List<String> goodsList =
             List.of("Sauce Labs Bike Light",
                     "Sauce Labs Fleece Jacket",
@@ -33,7 +32,6 @@ public class ProductsTest extends BaseTest {
     @DisplayName("Добавление товара в корзину.")
     @Severity(SeverityLevel.CRITICAL)
     public void addToCart() {
-        SoftAssertions softly = new SoftAssertions();
         softly.assertThat(PRODUCTS.getDisplayName()).isEqualTo(productsPage.getTitleText());
         loginPage.addToCart();
         softly.assertThat(productsPage.checkCounterColor()).isEqualTo("rgba(226, 35, 26, 1)");
@@ -48,7 +46,6 @@ public class ProductsTest extends BaseTest {
     @DisplayName("Добавление 3 товаров в корзину")
     @Severity(SeverityLevel.NORMAL)
     public void addTwoProductsToCart() throws InterruptedException {
-        SoftAssertions softly = new SoftAssertions();
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
@@ -58,8 +55,8 @@ public class ProductsTest extends BaseTest {
         loginPage.onCartClick();
         softly.assertThat(cartPage.checkCheckoutButtonColor()).as("цвет кнопки Checkout не совпадает")
                 .isEqualTo("rgba(61, 220, 145, 1)");
-        assertTrue(cartPage.getProductsNames().equals(goodsList));
-        assertTrue(cartPage.getProductsNames().contains("Sauce Labs Fleece Jacket"));
+        softly.assertThat(cartPage.getProductsNames()).isEqualTo(goodsList);
+        softly.assertThat(cartPage.getProductsNames()).contains("Sauce Labs Fleece Jacket");
         softly.assertAll();
     }
 }
