@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -13,13 +14,13 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import static enums.TitleNaming.PRODUCTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Epic("Авторизация и доступ")
 @Feature("Вход в систему")
 @Owner("Kozubovskiy Vladislav @Krak")
 public class LoginTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
+
     static Stream<Arguments> negativeLoginData() {
         return Stream.of(
                 Arguments.of(UserFactory.withLockedUserPermission(),
@@ -39,8 +40,9 @@ public class LoginTest extends BaseTest {
     public void loginUserEntrance(User user, String expectedError) {
         loginPage.open();
         loginPage.login(user);
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals(expectedError, loginPage.getErrorMsgText());
+        softly.assertThat(loginPage.errorMsgVisible()).isTrue();
+        softly.assertThat(expectedError).isEqualTo(loginPage.getErrorMsgText());
+        softly.assertAll();
     }
 
     @Test
@@ -50,9 +52,10 @@ public class LoginTest extends BaseTest {
     public void correctLogin() {
         loginPage.open();
         loginPage.login(UserFactory.withAdminPermission());
-        assertTrue(productsPage.pageTitleVisible());
-        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText());
-        assertEquals(productsPage.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
-        assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
+        softly.assertThat(productsPage.pageTitleVisible()).isTrue();
+        softly.assertThat(PRODUCTS.getDisplayName()).isEqualTo(productsPage.getTitleText());
+        softly.assertThat(productsPage.getCurrentUrl()).isEqualTo("https://www.saucedemo.com/inventory.html");
+        softly.assertThat(productsPage.getCurrentUrl().contains("inventory.html")).isTrue();
+        softly.assertAll();
     }
 }

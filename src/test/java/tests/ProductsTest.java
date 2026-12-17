@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,14 +9,14 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static enums.TitleNaming.PRODUCTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withAdminPermission;
+
 @Epic("Каталог товаров")
 @Feature("Работа с товаррами")
 @Owner("Kozubovskiy Vladislav @Krak")
 @TmsLink("Saucedemo")
 public class ProductsTest extends BaseTest {
+    SoftAssertions softly = new SoftAssertions();
     List<String> goodsList =
             List.of("Sauce Labs Bike Light",
                     "Sauce Labs Fleece Jacket",
@@ -31,13 +32,14 @@ public class ProductsTest extends BaseTest {
     @DisplayName("Добавление товара в корзину.")
     @Severity(SeverityLevel.CRITICAL)
     public void addToCart() {
-        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText());
+        softly.assertThat(PRODUCTS.getDisplayName()).isEqualTo(productsPage.getTitleText());
         loginPage.addToCart();
-        assertEquals(productsPage.checkCounterColor(), "rgba(226, 35, 26, 1)");
+        softly.assertThat(productsPage.checkCounterColor()).isEqualTo("rgba(226, 35, 26, 1)");
         loginPage.onCartClick();
-        assertEquals(loginPage.products(), "1");
-        assertEquals(1, productsPage.getCartCounterValue(),
-                "Счетчик добавленных товаров в корзину работает некорректно");
+        softly.assertThat(loginPage.products()).isEqualTo("1");
+        softly.assertThat(productsPage.getCartCounterValue())
+                .as("Счетчик добавленных товаров в корзину работает некорректно").isEqualTo(1);
+        softly.assertAll();
     }
 
     @Test
@@ -47,13 +49,14 @@ public class ProductsTest extends BaseTest {
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
-        assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals(3, productsPage.getCartCounterValue(),
-                "Счетчик добавленных товаров в корзину работает некорректно");
+        softly.assertThat(productsPage.cartCounterIsVisible()).isTrue();
+        softly.assertThat(productsPage.getCartCounterValue())
+                .as("Счетчик добавленных товаров в корзину работает некорректно").isEqualTo(3);
         loginPage.onCartClick();
-        assertEquals("rgba(61, 220, 145, 1)", cartPage.checkCheckoutButtonColor(),
-                "цвет кнопки Checkout не совпадает");
-        assertTrue(cartPage.getProductsNames().equals(goodsList));
-        assertTrue(cartPage.getProductsNames().contains("Sauce Labs Fleece Jacket"));
+        softly.assertThat(cartPage.checkCheckoutButtonColor()).as("цвет кнопки Checkout не совпадает")
+                .isEqualTo("rgba(61, 220, 145, 1)");
+        softly.assertThat(cartPage.getProductsNames()).isEqualTo(goodsList);
+        softly.assertThat(cartPage.getProductsNames()).contains("Sauce Labs Fleece Jacket");
+        softly.assertAll();
     }
 }
